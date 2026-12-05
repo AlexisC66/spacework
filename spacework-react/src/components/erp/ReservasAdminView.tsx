@@ -30,13 +30,58 @@ const ReservasAdminView = () => {
     }
   };
 
-  const handleAprobar = async (_id: number) => {
-    if (window.confirm('¿Deseas confirmar manualmente esta reserva?')) {
-      alert('Reserva confirmada exitosamente. (Endpoint en construcción)');
-      // await apiService.aprobarReserva(id);
-      fetchReservas();
+  
+const handleAprobar = async (id: number) => {
+  if (!window.confirm('¿Deseas aprobar el pago de esta reserva?')) {
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const response = await apiService.getTodosPagos();
+
+    const pagos = Array.isArray(response.data)
+      ? response.data
+      : response.data?.content ?? [];
+
+    const pagosPendientes = pagos.filter(
+      (p: any) =>
+        Number(p.reserva?.id) === Number(id) &&
+        p.estadoPago === 'PENDIENTE_VERIFICACION'
+    );
+
+    if (pagosPendientes.length === 0) {
+      alert('No se encontró un pago pendiente de verificación para esta reserva.');
+      return;
     }
-  };
+
+    if (pagosPendientes.length > 1) {
+      alert('Existe más de un pago pendiente. Se requiere una revisión administrativa.');
+      return;
+    }
+
+    const pago = pagosPendientes[0];
+
+    await apiService.aprobarPago(pago.id);
+
+    alert('Pago aprobado y reserva confirmada exitosamente.');
+
+    await fetchReservas();
+
+  } catch (error: any) {
+    console.error('Error al aprobar el pago:', error);
+
+    alert(
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      'No se pudo aprobar el pago.'
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const iniciarCancelacion = (id: number) => {
     setReservaACancelar(id);

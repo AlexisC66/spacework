@@ -1,11 +1,11 @@
 # Windows
 Thumbs.db
-
-# API Documentation (superficie de ataque)
-apidocumentation.md
-informe-analisis-proyecto.md
 ehthumbs.db
 Desktop.ini
+
+# API Documentation
+apidocumentation.md
+informe-analisis-proyecto.md
 
 # IDEs and Editors
 .idea/
@@ -25,7 +25,6 @@ target/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.next
-pom.xml.releaseBackup
 release.properties
 dependency-reduced-pom.xml
 buildNumber.properties
@@ -38,7 +37,7 @@ logs/
 *.log
 log/
 
-# Node/npm/Angular (Frontend)
+# Node/npm (Frontend)
 node_modules/
 dist/
 /tmp
@@ -51,7 +50,11 @@ libpeerconnection.log
 npm-debug.log
 testem.log
 yarn-error.log
-package-lock.json
+
+# Generated build tools
+.bloop/
+.metals/
+.bsp/
 
 # Local Environment Variables
 .env
@@ -64,8 +67,10 @@ package-lock.json
 *.bak
 *.mdf
 *.ldf
+backups/
+
+# Local tools and configuration
 $env
 java
 opencode.json
 .opencode/
-backups/

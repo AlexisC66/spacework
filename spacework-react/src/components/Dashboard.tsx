@@ -71,12 +71,19 @@ const Dashboard: React.FC = () => {
         apiService.getResenasDashboard()
       ]);
       
-      let data = resReservas.data;
-      if (Array.isArray(data)) {
-        setReservas(data.sort((a, b) => (b?.id || 0) - (a?.id || 0)));
-      } else {
-        setReservas([]);
-      }
+      
+const data = resReservas.data;
+
+const listaReservas = Array.isArray(data)
+  ? data
+  : Array.isArray(data?.content)
+    ? data.content
+    : [];
+
+setReservas(
+  [...listaReservas].sort((a, b) => (b?.id || 0) - (a?.id || 0))
+);
+
       
       setEspacios(Array.isArray(resEspacios.data) ? resEspacios.data : []);
       setResenas(Array.isArray(resResenas.data) ? resResenas.data : []);
@@ -135,11 +142,12 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  const formatearFecha = (fecha: string) => {
-    if (!fecha) return '';
-    const date = new Date(fecha);
-    return date.toISOString().slice(0, 16).replace('T', ' ');
-  };
+  
+const formatearFecha = (fecha: string) => {
+  if (!fecha) return '';
+  return format(new Date(fecha), 'yyyy-MM-dd HH:mm');
+};
+
 
   // --- LOGICA DE CALENDARIO ---
   const calendarEvents = useMemo(() => {

@@ -28,9 +28,13 @@ const BillingView = () => {
   const calcularTotal = () => {
     return facturas.reduce((acc, fac) => acc + (fac.totalGeneral || 0), 0);
   };
-  const calcularPendiente = () => {
-    return facturas.filter(f => f.estadoFactura === 'PENDIENTE' || f.estadoFactura === 'EMITIDA').reduce((acc, fac) => acc + (fac.totalGeneral || 0), 0);
-  };
+
+const calcularPendiente = () => {
+  return facturas
+    .filter(f => f.estadoFactura === 'PENDIENTE')
+    .reduce((acc, fac) => acc + Number(fac.totalGeneral || 0), 0);
+};
+
 
   const handleExportReport = () => {
     const header = "Nº Factura,Fecha Emisión,Cliente / Empresa,Subtotal (S/.),IGV (S/.),Total General (S/.),Estado\n";
